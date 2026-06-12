@@ -1,0 +1,286 @@
+/* Vocal Palace styles */
+
+:root {
+  --bg: #12101d;
+  --bg-card: #1d1a2e;
+  --bg-card-hover: #262238;
+  --border: #322d4a;
+  --text: #efedf7;
+  --text-dim: #a49fc0;
+  --accent: #8d6bf2;
+  --accent-soft: #b39bff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* Header ----------------------------------------------------------- */
+
+.app-header {
+  background: linear-gradient(135deg, #2a1b54 0%, #4a2178 55%, #6c2a8f 100%);
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+.header-inner { max-width: 760px; margin: 0 auto; }
+.app-header h1 { font-size: 2.4rem; letter-spacing: -0.5px; }
+.tagline { margin-top: 10px; color: #d9cdf5; font-size: 1.05rem; }
+
+/* Tabs ------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 18px 16px 4px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 5;
+}
+.tab {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab:hover { color: var(--text); border-color: var(--accent); }
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Library ---------------------------------------------------------- */
+
+.library { max-width: 1080px; margin: 0 auto; padding: 20px 20px 60px; }
+
+.category { margin-top: 34px; }
+.category-header h2 { font-size: 1.45rem; }
+.category-header p { color: var(--text-dim); margin: 4px 0 16px; font-size: 0.97rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: inherit;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.card-top { display: flex; align-items: baseline; gap: 10px; }
+.card-num {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.card h3 { font-size: 1.06rem; line-height: 1.3; }
+.card-summary { color: var(--text-dim); font-size: 0.92rem; flex-grow: 1; }
+.card-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Badges ----------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.badge.difficulty { color: var(--diff-color); border-color: var(--diff-color); }
+.dots { display: inline-flex; gap: 3px; }
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--diff-color);
+}
+.dot.filled { background: var(--diff-color); }
+
+/* Footer ----------------------------------------------------------- */
+
+.app-footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  padding: 24px 16px 40px;
+  border-top: 1px solid var(--border);
+}
+
+/* Player overlay ---------------------------------------------------- */
+
+.player-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 16, 0.78);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+.player-overlay.open { display: flex; }
+
+.player {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+}
+
+.btn-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 6px;
+}
+.btn-close:hover { color: var(--text); }
+
+.player-category { color: var(--accent-soft); font-size: 0.88rem; font-weight: 600; }
+.player h2 { margin: 4px 0 10px; font-size: 1.5rem; }
+.player-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.player-listen {
+  background: rgba(141, 107, 242, 0.12);
+  border: 1px solid rgba(141, 107, 242, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+.player-instructions {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+}
+.player-instructions summary { cursor: pointer; font-weight: 600; }
+.player-instructions ol { margin: 10px 0 4px 22px; }
+.player-instructions li { margin-bottom: 8px; color: var(--text-dim); font-size: 0.94rem; }
+
+/* Cue display ------------------------------------------------------- */
+
+.cue-display {
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 16px;
+  margin-bottom: 16px;
+  min-height: 106px;
+}
+.cue-main { font-size: 2rem; font-weight: 700; color: var(--accent-soft); }
+.cue-sub { color: var(--text-dim); font-size: 0.92rem; margin-top: 6px; min-height: 1.3em; }
+
+/* Progress + controls ----------------------------------------------- */
+
+.progress-row { display: flex; align-items: center; gap: 12px; }
+.time { font-variant-numeric: tabular-nums; color: var(--text-dim); font-size: 0.88rem; width: 40px; }
+.progress-bar {
+  flex-grow: 1;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #d36bf2);
+  border-radius: 999px;
+  transition: width 0.2s linear;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+.btn-play {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.btn-play:hover { background: #9d80f5; transform: scale(1.05); }
+.btn-secondary {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--accent); }
+
+.controls-hint {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  margin-top: 12px;
+}
+
+@media (max-width: 540px) {
+  .app-header { padding: 34px 18px 28px; }
+  .app-header h1 { font-size: 1.8rem; }
+  .cue-main { font-size: 1.5rem; }
+  .player { padding: 22px 18px 18px; }
+}
